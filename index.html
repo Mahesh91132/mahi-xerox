@@ -1,33 +1,33 @@
 <!DOCTYPE html>
-<html lang="kn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAHI AUTOMATIC XEROX</title>
+<title>MAHI XEROX</title>
 <style>
 body {
   font-family: Arial, sans-serif;
-  background: #f1f5f9;
   text-align: center;
+  background: #f1f5f9;
   padding: 25px;
 }
-.box {
+.container {
   background: white;
-  max-width: 400px;
-  margin: auto;
   padding: 25px;
   border-radius: 15px;
-  box-shadow: 0 3px 15px #ccc;
+  max-width: 400px;
+  margin: 40px auto;
+  box-shadow: 0 2px 10px #ccc;
 }
-h2 { color: #0756a5; }
+h1 { color: #075985; }
 input, button {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   margin-top: 15px;
-  box-sizing: border-box;  
+  box-sizing: border-box;
 }
 button {
-  background: #0756a5;
+  background: #075985;
   color: white;
   border: 0;
   border-radius: 8px;
@@ -36,15 +36,27 @@ button {
 </style>
 </head>
 <body>
-<div class="box">
-<h2>MAHI AUTOMATIC XEROX</h2>
-<p>ನಿಮ್ಮ PDF ಫೈಲ್ ಇಲ್ಲಿ Upload ಮಾಡಿ</p>
-<form>
-<input type="file" accept="application/pdf" required>
-<button type="button" onclick="alert('Upload ವ್ಯವಸ್ಥೆಯನ್ನು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.')">Upload PDF</button>
-</form>
-<p>ನಿಮ್ಮ ಫೈಲ್ ಸುರಕ್ಷಿತವಾಗಿ ಸ್ವೀಕರಿಸಲು ವ್ಯವಸ್ಥೆ ಶೀಘ್ರದಲ್ಲೇ ಸಿದ್ಧವಾಗಲಿದೆ.</p>
+<div class="container">
+  <h1>MAHI XEROX</h1>
+  <p>Upload PDF or Photo</p>
+  <input type="file" id="file"
+    accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+  <button onclick="uploadFile()">UPLOAD FILE</button>
+  <p id="message">Select your file</p>
 </div>
+<script>
+function uploadFile() {
+  const file = document.getElementById("file").files[0];
+  if (!file) {
+    document.getElementById("message").innerText = "Please select a file";
+    return;
+  }
+  document.getElementById("message").innerText =
+    "File selected: " + file.name +
+    ". Upload server connection is still pending.";
+}
+</script>
 </body>
 </html>
+
 
